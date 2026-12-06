@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Score Your Portfolio — Quantitative Overlap, Gold Shield &amp; Factor Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-void: #030712;
+      --bg-surface: #0b1120;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% -5%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 85% -10%, rgba(34, 211, 238, 0.11), transparent 60%);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      white-space: nowrap;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 100;
+      clip-path: none;
+      width: auto;
+      height: auto;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #67e8f9;
+      border: 2px solid var(--cyan);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .pos { color: #34d399; }
+    .neg { color: #fb7185; }
+    .amber-txt { color: #fcd34d; }
+    .cyan-txt { color: #67e8f9; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.2rem 1.25rem 4rem;
+    }
+
+    /* Header & Shared Site Navbar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem 1.25rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(34, 211, 238, 0.2));
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      color: #6ee7b7;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-sub {
+      margin: 0.15rem 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .site-nav ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.82);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      min-height: 42px;
+    }
+
+    .nav-link:hover { border-color: var(--border-strong); color: #ffffff; }
+    .nav-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    .nav-link[aria-current="page"] {
+      color: #ffffff;
+      border-color: rgba(16, 185, 129, 0.72);
+      border-bottom: 3px solid #10b981;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    /* Privacy & DB Status Strip */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1.05rem;
+      margin-bottom: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.08), rgba(34, 211, 238, 0.06));
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .glass-box {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      padding: 1.25rem 1.3rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .box-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .box-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .box-sub { margin: 0; font-size: 0.82rem; color: var(--text-muted); }
+
+    /* Form Grid (modern-web-guidance: forms) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr auto;
+      gap: 0.9rem;
+      align-items: end;
+    }
+
+    @media (max-width: 960px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .field-hint {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(3, 7, 18, 0.88);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: max(1rem, 0.92rem);
+    }
+
+    .form-control:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .form-control:user-invalid,
+    .form-control[aria-invalid="true"] {
+      border-color: var(--rose);
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.65);
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #022c22;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+      align-items: center;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 38px;
+      padding: 0.4rem 0.78rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover { border-color: var(--cyan); color: #ffffff; }
+    .chip-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    .form-error {
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      color: #fda4af;
+      min-height: 1.2em;
+    }
+
+    /* Tables */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(3, 7, 18, 0.58);
+    }
+
+    .table-wrapper:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      background: #0f172a;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.72rem 0.85rem;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.68rem 0.85rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+      vertical-align: middle;
+    }
+
+    .num-col { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+
+    .hm-self { background: rgba(148, 163, 184, 0.12); color: var(--text-muted); font-weight: 700; }
+    .hm-low { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .hm-med { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .hm-high { background: rgba(251, 113, 133, 0.24); color: #fda4af; font-weight: 700; }
+
+    .cat-pill {
+      display: inline-block;
+      padding: 0.16rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-secondary);
+    }
+
+    .pill-ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-gold { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .pill-warn { background: rgba(251, 113, 133, 0.16); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+
+    /* Score Dashboard Layout */
+    .score-hero {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) { .score-hero { grid-template-columns: 1fr; } }
+
+    .gauge-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.85));
+      text-align: center;
+    }
+
+    .gauge-wrap { position: relative; width: 230px; height: 155px; }
+
+    .gauge-center {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 8px;
+      text-align: center;
+    }
+
+    .gauge-score {
+      font-family: var(--font-mono);
+      font-size: 2.55rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .subscore-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 640px) { .subscore-list { grid-template-columns: 1fr; } }
+
+    .subscore-item {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      overflow: hidden;
+      margin: 0.45rem 0 0.35rem;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #22d3ee);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .bar-fill { transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 960px) { .split-2 { grid-template-columns: 1fr; } }
+
+    .overlap-svg {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.06), rgba(3, 7, 18, 0.35) 70%);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .diag-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .diag-item {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.72);
+      font-size: 0.84rem;
+    }
+
+    .disclaimer-box {
+      margin-top: 2rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.07), rgba(15, 23, 42, 0.85));
+      padding: 1.25rem 1.35rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .has-tip {
+      border-bottom: 1px dotted rgba(148, 163, 184, 0.5);
+      cursor: help;
+    }
+
+    #hover-metric-popover {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: min(320px, 90vw);
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      line-height: 1.48;
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.78);
+      pointer-events: none;
+      margin: 0;
+      z-index: 80;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <i data-lucide="gauge"></i>
+        </div>
+        <div>
+          <h1>Portfolio Quantitative Scorer</h1>
+          <p class="brand-sub">100% Private Browser Audit • Score Your Mutual Funds, Gold &amp; Cash</p>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li>
+            <a class="nav-link" href="index.html">
+              <i data-lucide="arrow-left" style="width:15px;height:15px"></i>
+              <span>Analysis Models (C / B / A)</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="analyze.html" aria-current="page">
+              <i data-lucide="gauge" style="width:15px;height:15px"></i>
+              <span>Score Your Portfolio</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <div class="status-strip">
+        <div style="display:flex;align-items:center;gap:0.55rem;">
+          <i data-lucide="layers" style="width:16px;height:16px;color:#22d3ee"></i>
+          <span id="db-status-text">Loading scheme universe &amp; constituent holdings...</span>
+        </div>
+        <span class="mono" style="font-size:0.75rem;color:var(--text-muted)">
+          Privacy Mode: Zero uploads &bull; Report Built: 2026-12-06
+        </span>
+      </div>
+
+      <!-- Portfolio Builder Form -->
+      <section class="glass-box" aria-labelledby="builder-heading">
+        <div class="box-head">
+          <div>
+            <h2 id="builder-heading" class="box-title"><i data-lucide="wallet" style="width:18px;height:18px;color:#10b981"></i> Add Your Holdings</h2>
+            <p class="box-sub">Enter your Mutual Funds, Gold (ETF / SGB), or Cash holdings, or import a Groww Excel/CSV export locally.</p>
+          </div>
+          <span id="total-portfolio-pill" class="cat-pill pill-ok mono" style="font-size:0.82rem;padding:0.35rem 0.7rem;">Total: ₹0</span>
+        </div>
+
+        <form id="portfolio-form" aria-labelledby="builder-heading" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="asset-type-select">Asset Bucket</label>
+              <select id="asset-type-select" name="asset_type" class="form-control">
+                <option value="MF">Mutual Funds</option>
+                <option value="GOLD">Gold (ETF / SGB / Gold Fund)</option>
+                <option value="CASH">Cash / Liquid</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="scheme-input">Scheme or Instrument Name</label>
+              <input
+                type="text"
+                id="scheme-input"
+                name="scheme_name"
+                class="form-control"
+                list="scheme-datalist"
+                placeholder="Start typing a fund or asset (e.g. Parag Parikh Flexi, HDFC Gold, Cash)..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-describedby="scheme-hint"
+                required
+              >
+              <datalist id="scheme-datalist"></datalist>
+              <span id="scheme-hint" class="field-hint">Selecting a listed fund unlocks constituent stock overlap and expense ratio scoring.</span>
+            </div>
+
+            <div class="field">
+              <label for="value-input">Current Value (₹)</label>
+              <input
+                type="text"
+                id="value-input"
+                name="current_value"
+                class="form-control mono"
+                inputmode="numeric"
+                pattern="[0-9,\.]+"
+                enterkeyhint="done"
+                placeholder="e.g. 250000"
+                aria-describedby="value-hint"
+                required
+              >
+              <span id="value-hint" class="field-hint">Rupees (positive numeric amount).</span>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              <i data-lucide="plus" style="width:16px;height:16px"></i>
+              <span>Add Holding</span>
+            </button>
+          </div>
+          <div id="form-error" class="form-error" role="alert" aria-live="polite"></div>
+        </form>
+
+        <div class="toolbar-row">
+          <div class="chip-group">
+            <button type="button" class="chip-btn" id="btn-load-sample">
+              <i data-lucide="sparkles" style="width:14px;height:14px;color:#fcd34d"></i>
+              Load Typical Retail Sample (₹15L)
+            </button>
+            <button type="button" class="chip-btn" id="btn-load-model-c">
+              <i data-lucide="layers" style="width:14px;height:14px;color:#10b981"></i>
+              Benchmark: Test Model C (₹10L)
+            </button>
+            <label for="import-file" class="chip-btn" style="cursor:pointer;">
+              <i data-lucide="upload" style="width:14px;height:14px;color:#22d3ee"></i>
+              Import Groww .xlsx / .csv (Local)
+            </label>
+            <input type="file" id="import-file" accept=".xlsx,.csv" class="visually-hidden">
+          </div>
+          <button type="button" class="chip-btn" id="btn-clear-all">
+            <i data-lucide="trash-2" style="width:14px;height:14px;color:#fb7185"></i>
+            Clear Portfolio
+          </button>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="holdings-caption" style="margin-top:1rem;">
+          <table>
+            <caption id="holdings-caption" class="visually-hidden">Entered portfolio holdings and scheme coverage</caption>
+            <thead>
+              <tr>
+                <th scope="col">Holding Name</th>
+                <th scope="col">Category / Bucket</th>
+                <th scope="col" class="num-col">Value (₹)</th>
+                <th scope="col" class="num-col">Weight</th>
+                <th scope="col">Coverage &amp; Constituents</th>
+                <th scope="col" class="num-col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="holdings-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Live Quantitative Score Output -->
+      <div id="score-live-region" class="visually-hidden" aria-live="polite"></div>
+
+      <section id="results-section" class="glass-box" aria-labelledby="results-heading" hidden>
+        <div class="box-head">
+          <div>
+            <h2 id="results-heading" class="box-title"><i data-lucide="bar-chart-3" style="width:18px;height:18px;color:#22d3ee"></i> Quantitative Portfolio Audit Score</h2>
+            <p class="box-sub">Scored across Overlap, 4★–5★ Quality &amp; Trailing CAGR, Gold Hedge Cushion, Style Balance, Expense Ratio, and Focus.</p>
+          </div>
+          <span id="grade-badge" class="cat-pill pill-ok" style="font-size:0.82rem;padding:0.35rem 0.75rem;">Institutional Grade</span>
+        </div>
+
+        <div class="score-hero">
+          <figure class="gauge-card" style="margin:0;">
+            <div class="gauge-wrap">
+              <canvas id="scoreGaugeChart" aria-label="Composite Portfolio Score Gauge"></canvas>
+              <div class="gauge-center">
+                <div class="gauge-score pos tabular-nums has-tip" id="score-total-val" data-metric-tip="Overall portfolio health score out of 100, combining diversification, fund quality, gold crash protection, cost discipline, and focus.">0</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600">OUT OF 100</div>
+              </div>
+            </div>
+            <figcaption id="score-summary-caption" style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.5rem;">
+              Waiting for holdings...
+            </figcaption>
+          </figure>
+
+          <div class="subscore-list" id="subscores-container"></div>
+        </div>
+
+        <!-- Comparison Table: User Portfolio vs Model C Benchmark -->
+        <div style="margin-top:1.35rem;">
+          <h3 class="box-title" id="bench-table-caption" style="font-size:0.96rem;margin-bottom:0.7rem;">Head-to-Head vs. Flagship Model C (15% Gold Shield)</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="bench-table-caption">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Parameter</th>
+                  <th scope="col" class="num-col">Your Portfolio</th>
+                  <th scope="col" class="num-col">Model C Reference</th>
+                  <th scope="col">Quantitative Assessment</th>
+                </tr>
+              </thead>
+              <tbody id="benchmark-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pairwise Stock Overlap Matrix -->
+        <div class="glass-box" style="margin-top:1.35rem;margin-bottom:0;">
+          <div class="box-head">
+            <div>
+              <h3 class="box-title" id="scorer-matrix-caption"><i data-lucide="grid" style="width:16px;height:16px;color:#22d3ee"></i> Pairwise Stock Overlap Matrix</h3>
+              <span class="box-sub">Formula: Overlap(A, B) = &Sigma; min(W<sub>i,A</sub>, W<sub>i,B</sub>) • Green &lt;10% (distinct), Amber 10–19.9%, Red &ge;20% (duplicate overlap).</span>
+            </div>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="scorer-matrix-caption">
+            <table id="scorer-overlap-matrix"></table>
+          </div>
+        </div>
+
+        <!-- Overlap Graph & Sector / Top Stocks Look-Through -->
+        <div class="split-2" style="margin-top:1.35rem;">
+          <div class="glass-box" style="margin-bottom:0;">
+            <div class="box-head">
+              <h3 class="box-title"><i data-lucide="network" style="width:16px;height:16px;color:#22d3ee"></i> Your Constituent Overlap Network</h3>
+              <span class="box-sub" id="overlap-coverage-note">From scheme constituent holdings</span>
+            </div>
+            <svg id="scorer-network-svg" class="overlap-svg" viewBox="0 0 540 340" role="img" aria-label="Portfolio overlap network diagram"></svg>
+          </div>
+
+          <div class="glass-box" style="margin-bottom:0;">
+            <div class="box-head">
+              <h3 class="box-title"><i data-lucide="pie-chart" style="width:16px;height:16px;color:#10b981"></i> Top Underlying Exposures &amp; Sectors</h3>
+              <span class="box-sub">Look-through weights across covered funds</span>
+            </div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Top underlying holdings in entered portfolio" style="max-height:290px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Company / Bullion</th>
+                    <th scope="col">Sector</th>
+                    <th scope="col" class="num-col">Effective Weight</th>
+                  </tr>
+                </thead>
+                <tbody id="scorer-stocks-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Automated Diagnostics -->
+        <div style="margin-top:1.35rem;">
+          <h3 class="box-title" style="font-size:0.96rem;margin-bottom:0.75rem;">
+            <i data-lucide="alert-triangle" style="width:16px;height:16px;color:#fcd34d"></i>
+            Quantitative Diagnostic Findings
+          </h3>
+          <ul class="diag-list" id="diagnostics-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="disclaimer-box" id="sebi-disclaimer">
+      <p style="margin:0 0 0.45rem;">
+        <strong class="amber-txt">SEBI Non-Advisory Disclaimer &amp; Client-Side Privacy:</strong> All scoring executes strictly inside your browser using locally cached market data (synced 2026-12-06). No portfolio entries or uploaded spreadsheets leave your device.
+      </p>
+      <p style="margin:0;">
+        I am <strong>not</strong> a SEBI-registered Investment Adviser or Research Analyst. Scores, overlap audits, and diagnostic findings are educational quantitative metrics only and do not constitute investment advice. Consult a SEBI-registered advisor before making allocation changes.
+      </p>
+    </footer>
+  </div>
+
+  <div id="hover-metric-popover" popover="hint" role="tooltip"></div>
+
+  <script src="assets/vendor.js"></script>
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (window.renderLucideIcons) window.renderLucideIcons();
+      if (window.Chart && prefersReducedMotion) window.Chart.defaults.animation = false;
+
+      let db = null;
+      let schemesList = [];
+      let schemesByName = new Map();
+      let modelC = {
+        div_score: 96.4, avg_overlap: 5.34, actual_cagr_3y: 19.22,
+        actual_cagr_5y: 15.80, gold_hedge_pct: 15.0, avg_ter: 0.58, weighted_beta: 0.78
+      };
+      let portfolio = [];
+      let gaugeChart = null;
+      let liveAnnounceTimer = null;
+
+      function escHtml(str) {
+        return String(str).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+      }
+
+      function formatINR(val) {
+        return "₹" + Math.round(val).toLocaleString("en-IN");
+      }
+
+      function normKey(s) {
+        return String(s || "")
+          .toLowerCase()
+          .replace(/\b(direct|plan|growth|regular|idcw|fund|option)\b/g, " ")
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+      }
+
+      function findSchemeMatch(name, typeHint) {
+        if (!name) return null;
+        if (schemesByName.has(name)) return schemesByName.get(name);
+        const target = normKey(name);
+        if (!target) return null;
+        let best = null;
+        let bestScore = 0;
+        for (const s of schemesList) {
+          const sk = normKey(s.name);
+          if (sk === target) return s;
+          const tTokens = target.split(" ").filter(Boolean);
+          const sTokens = new Set(sk.split(" ").filter(Boolean));
+          let hits = 0;
+          tTokens.forEach((t) => { if (sTokens.has(t)) hits++; });
+          const ratio = hits / Math.max(tTokens.length, sTokens.size, 1);
+          if (hits >= 2 && ratio > bestScore) {
+            bestScore = ratio;
+            best = s;
+          }
+        }
+        return bestScore >= 0.45 ? best : null;
+      }
+
+      async function bootSqlite() {
+        const statusEl = document.getElementById("db-status-text");
+        try {
+          const SQL = await window.initSqlJs({ locateFile: () => "assets/sql-wasm.wasm" });
+          const res = await fetch("data/universe.sqlite");
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const buf = await res.arrayBuffer();
+          db = new SQL.Database(new Uint8Array(buf));
+
+          const sRes = db.exec(
+            "SELECT id, name, category, rating, cagr_1y, cagr_3y, cagr_5y, ter, beta, aum_cr, has_holdings FROM schemes ORDER BY has_holdings DESC, rating DESC, name ASC"
+          );
+          if (sRes.length) {
+            schemesList = sRes[0].values.map((r) => ({
+              id: r[0], name: r[1], category: r[2], rating: r[3],
+              cagr_1y: r[4], cagr_3y: r[5], cagr_5y: r[6],
+              ter: r[7], beta: r[8], aum_cr: r[9], has_holdings: r[10] === 1
+            }));
+            schemesByName = new Map(schemesList.map((s) => [s.name, s]));
+          }
+
+          const datalist = document.getElementById("scheme-datalist");
+          datalist.innerHTML = schemesList.map((s) => {
+            const tag = s.has_holdings ? " [Constituents ✓]" : "";
+            return '<option value="' + escHtml(s.name) + '">' + escHtml((s.category || "Equity") + " • " + (s.rating || "-") + "★" + tag) + "</option>";
+          }).join("");
+
+          const mRes = db.exec("SELECT div_score, avg_overlap, actual_cagr_3y, actual_cagr_5y, gold_hedge_pct, avg_ter, weighted_beta FROM models WHERE model_key='model_c'");
+          if (mRes.length && mRes[0].values.length) {
+            const row = mRes[0].values[0];
+            modelC = {
+              div_score: Number(row[0] ?? 96.4),
+              avg_overlap: Number(row[1] ?? 5.34),
+              actual_cagr_3y: Number(row[2] ?? 19.22),
+              actual_cagr_5y: Number(row[3] ?? 15.80),
+              gold_hedge_pct: Number(row[4] ?? 15.0),
+              avg_ter: Number(row[5] ?? 0.58),
+              weighted_beta: Number(row[6] ?? 0.78)
+            };
+          }
+
+          const metaRes = db.exec("SELECT key, value FROM meta");
+          const metaMap = Object.fromEntries((metaRes[0]?.values || []));
+          statusEl.textContent =
+            "Universe Ready: " + (metaMap.scheme_count || schemesList.length) +
+            " schemes loaded (" + (metaMap.holdings_scheme_count || 0) +
+            " with constituent holdings • Synced " + (metaMap.holdings_synced_at || metaMap.published_date || "today") + ")";
+        } catch (err) {
+          statusEl.textContent = "Unable to load scheme catalog (" + err.message + ").";
+        }
+      }
+
+      function fetchSchemeHoldings(schemeId) {
+        if (!db || !schemeId) return [];
+        const res = db.exec("SELECT stock_name, cleaned_name, sector, weight_pct FROM holdings WHERE scheme_id = " + Number(schemeId));
+        if (!res.length) return [];
+        return res[0].values.map((r) => ({
+          stock: r[0], cleaned: r[1], sector: r[2] || "Equity", weight: Number(r[3] || 0)
+        }));
+      }
+
+      function scorePortfolio() {
+        const tbody = document.getElementById("holdings-tbody");
+        const resultsSec = document.getElementById("results-section");
+        const totalVal = portfolio.reduce((s, h) => s + h.value, 0);
+        document.getElementById("total-portfolio-pill").textContent = "Total: " + formatINR(totalVal);
+
+        if (portfolio.length === 0 || totalVal <= 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:1.5rem;">Add Mutual Funds, Gold, or Cash holdings above (or load a sample portfolio) to run your audit.</td></tr>';
+          resultsSec.hidden = true;
+          return;
+        }
+
+        // Enrich holdings + compute weights
+        const enriched = portfolio.map((item, idx) => {
+          const match = item.asset_type === "MF" ? findSchemeMatch(item.name) : null;
+          const weightPct = (item.value / totalVal) * 100;
+          const isCash = item.asset_type === "CASH" || item.asset_type === "EQUITY" || /cash|liquid|sweep|savings/i.test(item.name);
+          const isGold = !isCash && (item.asset_type === "GOLD" || item.asset_type === "GOLD_ETF" || item.asset_type === "GOLD_SGB" ||
+            /gold|sgb/i.test(item.name) || (match && /gold/i.test(match.category || "")));
+          const category = isGold
+            ? (item.asset_type === "GOLD_SGB" || /sgb/i.test(item.name) ? "Gold SGB" : /etf/i.test(item.name) || item.asset_type === "GOLD_ETF" ? "Gold ETF" : "Gold")
+            : isCash
+              ? "Cash / Liquid"
+              : (match?.category || "Mutual Funds");
+          const holdings = match && match.has_holdings ? fetchSchemeHoldings(match.id) : [];
+          return { ...item, idx, match, weightPct, isGold, isCash, category, holdings };
+        });
+
+        tbody.innerHTML = enriched.map((h) => {
+          const statusBadge = h.isGold
+            ? '<span class="cat-pill pill-gold">Gold Hedge Shield</span>'
+            : h.isCash
+              ? '<span class="cat-pill">Cash Buffer</span>'
+              : h.holdings.length > 0
+                ? '<span class="cat-pill pill-ok">Verified ✓ (' + h.holdings.length + ' holdings)</span>'
+                : h.match
+                  ? '<span class="cat-pill">Listed • Constituents N/A</span>'
+                  : '<span class="cat-pill pill-warn">Custom Holding</span>';
+          return (
+            "<tr>" +
+              "<td><strong>" + escHtml(h.name) + "</strong>" + (h.match && h.match.rating ? ' <span class="amber-txt">' + "★".repeat(h.match.rating) + "</span>" : "") + "</td>" +
+              '<td><span class="cat-pill">' + escHtml(h.category) + "</span></td>" +
+              '<td class="num-col">' + formatINR(h.value) + "</td>" +
+              '<td class="num-col cyan-txt">' + h.weightPct.toFixed(1) + "%</td>" +
+              "<td>" + statusBadge + "</td>" +
+              '<td class="num-col"><button type="button" class="chip-btn remove-holding" data-idx="' + h.idx + '" aria-label="Remove ' + escHtml(h.name) + '">Remove</button></td>' +
+            "</tr>"
+          );
+        }).join("");
+
+        tbody.querySelectorAll(".remove-holding").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            portfolio.splice(Number(btn.getAttribute("data-idx")), 1);
+            scorePortfolio();
+          });
+        });
+
+        resultsSec.hidden = false;
+
+        // Parameter calculations
+        const goldPct = enriched.filter((h) => h.isGold).reduce((s, h) => s + h.weightPct, 0);
+        const regularCount = enriched.filter((h) => h.asset_type === "MF" && /regular/i.test(h.name)).length;
+
+        // Covered constituent overlap computation (Morningstar min-weight sum)
+        const coveredEquity = enriched.filter((h) => !h.isGold && !h.isCash && h.holdings.length > 0);
+        let pairOverlaps = [];
+        const mapByScheme = new Map();
+        coveredEquity.forEach((h) => {
+          const m = new Map();
+          h.holdings.forEach((r) => m.set(r.cleaned, (m.get(r.cleaned) || 0) + r.weight));
+          mapByScheme.set(h.idx, m);
+        });
+
+        for (let i = 0; i < coveredEquity.length; i++) {
+          for (let j = i + 1; j < coveredEquity.length; j++) {
+            const a = coveredEquity[i], b = coveredEquity[j];
+            const ma = mapByScheme.get(a.idx), mb = mapByScheme.get(b.idx);
+            let sumMin = 0;
+            ma.forEach((wa, k) => {
+              if (mb.has(k)) sumMin += Math.min(wa, mb.get(k));
+            });
+            pairOverlaps.push({ a, b, overlap: Number(sumMin.toFixed(2)) });
+          }
+        }
+
+        const meanOverlap = pairOverlaps.length
+          ? pairOverlaps.reduce((s, p) => s + p.overlap, 0) / pairOverlaps.length
+          : null;
+
+        // Category redundancy count (e.g., >1 scheme in exact same equity sub-category)
+        const catCounts = {};
+        enriched.filter((h) => !h.isGold && !h.isCash && h.asset_type === "MF").forEach((h) => {
+          catCounts[h.category] = (catCounts[h.category] || 0) + 1;
+        });
+        const dupCategories = Object.entries(catCounts).filter(([, c]) => c > 1);
+
+        // 1. Overlap & Diversification Score (25 pts)
+        let overlapPts = 14;
+        if (meanOverlap !== null) {
+          overlapPts = Math.max(4, Math.min(25, 25 - Math.max(0, meanOverlap - 8) * 0.55));
+        }
+        overlapPts = Math.max(4, overlapPts - dupCategories.length * 3);
+
+        // 2. Fund Quality & Trailing CAGR Score (20 pts)
+        const ratedWeight = enriched.filter((h) => h.isGold || (h.match && h.match.rating >= 4)).reduce((s, h) => s + h.weightPct, 0);
+        const w3yItems = enriched.filter((h) => h.match && h.match.cagr_3y !== null);
+        const w3ySumWeight = w3yItems.reduce((s, h) => s + h.weightPct, 0);
+        const avgCagr3y = w3ySumWeight > 0
+          ? w3yItems.reduce((s, h) => s + h.weightPct * h.match.cagr_3y, 0) / w3ySumWeight
+          : null;
+        let qualityPts = (ratedWeight / 100) * 12;
+        if (avgCagr3y !== null) {
+          qualityPts += Math.max(0, Math.min(8, (avgCagr3y / 18.0) * 8));
+        } else {
+          qualityPts += 4;
+        }
+        qualityPts = Math.min(20, qualityPts);
+
+        // 3. Gold / Crisis Hedge Cushion (20 pts)
+        let hedgePts = 4;
+        if (goldPct >= 10 && goldPct <= 18) hedgePts = 20;
+        else if (goldPct >= 5 && goldPct < 10) hedgePts = 10 + (goldPct - 5) * 1.6;
+        else if (goldPct > 18 && goldPct <= 28) hedgePts = 18 - (goldPct - 18) * 0.4;
+        else if (goldPct > 0 && goldPct < 5) hedgePts = 6 + goldPct * 0.8;
+        else if (goldPct > 28) hedgePts = 12;
+
+        // 4. Style & Cap Balance (15 pts)
+        const largeFlexi = enriched.filter((h) => /flexi|large|elss|index/i.test(h.category)).reduce((s, h) => s + h.weightPct, 0);
+        const midPct = enriched.filter((h) => /mid/i.test(h.category)).reduce((s, h) => s + h.weightPct, 0);
+        const smallPct = enriched.filter((h) => /small/i.test(h.category)).reduce((s, h) => s + h.weightPct, 0);
+        let balancePts = 15;
+        if (largeFlexi < 25) balancePts -= 5;
+        if (midPct === 0 && smallPct === 0 && enriched.length > 1) balancePts -= 3;
+        if (smallPct > 35) balancePts -= 4;
+        if (midPct > 40) balancePts -= 3;
+        balancePts = Math.max(3, balancePts);
+
+        // 5. Fee & Direct Plan Efficiency (10 pts)
+        const terItems = enriched.filter((h) => h.isGold || (h.match && h.match.ter !== null));
+        const terWeight = terItems.reduce((s, h) => s + h.weightPct, 0);
+        const avgTer = terWeight > 0
+          ? terItems.reduce((s, h) => s + h.weightPct * (h.match?.ter ?? 0.18), 0) / terWeight
+          : 0.75;
+        let feePts = Math.max(2, Math.min(10, 10 - Math.max(0, avgTer - 0.65) * 8)) - regularCount * 3;
+        feePts = Math.max(1, feePts);
+
+        // 6. Focus & Clutter Check (10 pts)
+        const tailClutter = enriched.filter((h) => h.weightPct < 2.0).length;
+        let focusPts = 10;
+        if (enriched.length > 9) focusPts -= Math.min(6, (enriched.length - 9) * 1.2);
+        else if (enriched.length < 3) focusPts -= 3;
+        focusPts = Math.max(2, focusPts - tailClutter * 1.5);
+
+        const totalScore = Math.round(overlapPts + qualityPts + hedgePts + balancePts + feePts + focusPts);
+        const scoreEl = document.getElementById("score-total-val");
+        scoreEl.textContent = String(totalScore);
+        scoreEl.className = "gauge-score tabular-nums " + (totalScore >= 80 ? "pos" : totalScore >= 60 ? "cyan-txt" : totalScore >= 45 ? "amber-txt" : "neg");
+
+        const gradeBadge = document.getElementById("grade-badge");
+        const gradeLabel = totalScore >= 82 ? "Institutional Grade" : totalScore >= 65 ? "Solid Foundation" : totalScore >= 48 ? "Needs Consolidation" : "High Concentration / Unhedged";
+        gradeBadge.textContent = gradeLabel;
+        gradeBadge.className = "cat-pill " + (totalScore >= 82 ? "pill-ok" : totalScore >= 65 ? "pill-gold" : "pill-warn");
+
+        document.getElementById("score-summary-caption").textContent =
+          enriched.length + " holdings (" + formatINR(totalVal) + ") • Gold Hedge: " + goldPct.toFixed(1) + "%";
+
+        renderGauge(totalScore);
+
+        // Render subscores
+        const subs = [
+          { label: "Overlap & Redundancy", tip: "Points awarded out of 25 for avoiding mutual funds that buy the same stocks over and over.", pts: overlapPts, max: 25, note: meanOverlap !== null ? "Mean pairwise overlap: " + meanOverlap.toFixed(1) + "% (" + dupCategories.length + " dup categories)" : "Add 2+ covered funds for constituent overlap" },
+          { label: "4★–5★ Quality & CAGR", tip: "Points out of 20 based on how much of your money sits in top-rated consistent performers.", pts: qualityPts, max: 20, note: ratedWeight.toFixed(0) + "% in 4★–5★ / Gold • Weighted 3Y: " + (avgCagr3y !== null ? avgCagr3y.toFixed(1) + "%" : "Partial") },
+          { label: "Gold Crisis Cushion", tip: "Points out of 20 for holding 10–18% in Gold ETFs or SGBs to soften stock market crashes.", pts: hedgePts, max: 20, note: goldPct.toFixed(1) + "% Gold ETF + SGBs (10–18% optimal shield)" },
+          { label: "Style & Cap Balance", tip: "Points out of 15 for spreading money cleanly across steady Large Caps and high-growth Mid/Small Caps.", pts: balancePts, max: 15, note: "Large/Flexi " + largeFlexi.toFixed(0) + "% • Mid " + midPct.toFixed(0) + "% • Small " + smallPct.toFixed(0) + "%" },
+          { label: "Fee & Direct Discipline", tip: "Points out of 10 for using low-fee Direct plans instead of Regular commission-heavy plans.", pts: feePts, max: 10, note: "Est. TER " + avgTer.toFixed(2) + "%" + (regularCount ? " • " + regularCount + " Regular plan(s) detected" : " • Zero Regular fee drag") },
+          { label: "Portfolio Focus", tip: "Points out of 10 for holding a crisp list of meaningful funds without tiny sub-2% clutter.", pts: focusPts, max: 10, note: enriched.length + " holdings • " + tailClutter + " sub-2% tail holdings" }
+        ];
+        document.getElementById("subscores-container").innerHTML = subs.map((s) => {
+          const pct = Math.min(100, (s.pts / s.max) * 100);
+          return (
+            '<div class="subscore-item">' +
+              '<div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700">' +
+                '<span class="has-tip" data-metric-tip="' + s.tip + '">' + s.label + '</span>' +
+                '<span class="mono cyan-txt has-tip" data-metric-tip="' + s.tip + '">' + s.pts.toFixed(1) + ' / ' + s.max + '</span>' +
+              '</div>' +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+              '<div style="font-size:0.74rem;color:var(--text-muted)">' + s.note + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        // Head-to-head vs Model C
+        const divDisplay = meanOverlap !== null ? Math.max(0, 100 - meanOverlap).toFixed(1) + "%" : "Partial";
+        document.getElementById("benchmark-tbody").innerHTML = [
+          ["Gold Safe-Haven Hedge (ETFs + SGBs)", goldPct.toFixed(1) + "%", modelC.gold_hedge_pct.toFixed(1) + "%", goldPct >= 10 && goldPct <= 18 ? "Within institutional buffer zone" : goldPct < 10 ? "Under-hedged vs Model C" : "Above 18% hedge allocation", "Share of your total wealth parked in Gold ETFs/SGBs to protect you when stocks crash."],
+          ["Mean Equity Pairwise Overlap", meanOverlap !== null ? meanOverlap.toFixed(1) + "%" : "N/A", modelC.avg_overlap.toFixed(1) + "%", meanOverlap === null ? "Need >=2 covered equity schemes" : meanOverlap <= 12 ? "Highly complementary" : "Elevated cross-fund overlap", "Average overlap of identical company shares between each pair of your stock funds."],
+          ["Portfolio Diversification Score", divDisplay, modelC.div_score.toFixed(1) + "%", meanOverlap !== null && (100 - meanOverlap) >= 85 ? "Orthogonal style separation" : "Review overlapping funds", "Overall uniqueness score out of 100%; higher means your funds genuinely cover different parts of the market."],
+          ["Weighted 3Y CAGR (Matched Schemes)", avgCagr3y !== null ? avgCagr3y.toFixed(2) + "%" : "N/A", modelC.actual_cagr_3y.toFixed(2) + "%", "Trailing 3-year return across matched schemes", "Average annual compound return earned by your matched funds over the past 3 years."],
+          ["Weighted Expense Ratio (TER)", avgTer.toFixed(2) + "%", modelC.avg_ter.toFixed(2) + "%", regularCount > 0 ? "Regular plan commission drag detected" : "Direct-plan fee aligned", "Average annual management fee charged by your funds; lower leaves more compounding return with you."]
+        ].map((r) => (
+          '<tr><td><strong class="has-tip" data-metric-tip="' + r[4] + '">' + r[0] + '</strong></td><td class="num-col cyan-txt"><span class="has-tip" data-metric-tip="' + r[4] + '">' + r[1] + '</span></td><td class="num-col amber-txt"><span class="has-tip" data-metric-tip="' + r[4] + '">' + r[2] + '</span></td><td style="color:var(--text-secondary)">' + r[3] + "</td></tr>"
+        )).join("");
+
+        renderOverlapMatrix(enriched, mapByScheme);
+        renderOverlapNetwork(enriched, pairOverlaps);
+        renderTopStocks(enriched);
+        renderDiagnostics(enriched, { goldPct, meanOverlap, dupCategories, regularCount, tailClutter, smallPct, coveredCount: coveredEquity.length });
+
+        clearTimeout(liveAnnounceTimer);
+        liveAnnounceTimer = setTimeout(() => {
+          document.getElementById("score-live-region").textContent = "Portfolio score updated: " + totalScore + " out of 100 (" + gradeLabel + ").";
+        }, 250);
+      }
+
+      function renderGauge(score) {
+        if (!window.Chart) return;
+        const ctx = document.getElementById("scoreGaugeChart");
+        const color = score >= 80 ? "#10b981" : score >= 60 ? "#22d3ee" : score >= 45 ? "#f59e0b" : "#fb7185";
+        if (!gaugeChart) {
+          gaugeChart = new window.Chart(ctx, {
+            type: "doughnut",
+            data: {
+              datasets: [{
+                data: [score, 100 - score],
+                backgroundColor: [color, "rgba(148,163,184,0.14)"],
+                borderWidth: 0
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              rotation: -90,
+              circumference: 180,
+              cutout: "76%",
+              animation: prefersReducedMotion ? false : { duration: 420 },
+              plugins: { legend: { display: false }, tooltip: { enabled: false } }
+            }
+          });
+        } else {
+          gaugeChart.data.datasets[0].data = [score, 100 - score];
+          gaugeChart.data.datasets[0].backgroundColor[0] = color;
+          gaugeChart.update(prefersReducedMotion ? "none" : undefined);
+        }
+      }
+
+      function renderOverlapMatrix(enriched, mapByScheme) {
+        const tbl = document.getElementById("scorer-overlap-matrix");
+        if (!tbl) return;
+        const items = enriched.slice(0, 12);
+        if (items.length < 2) {
+          tbl.innerHTML = '<tbody><tr><td style="color:var(--text-muted);padding:1rem;">Add at least 2 holdings above to visualize pairwise stock overlap across your portfolio.</td></tr></tbody>';
+          return;
+        }
+        const shortNm = (n) => n
+          .replace(/ Direct Plan[- ]Growth/i, "")
+          .replace(/ Fund Direct[- ]Growth/i, "")
+          .replace(/ Direct[- ]Growth/i, "");
+
+        let htmlStr = '<thead><tr><th>Scheme Pair</th>' +
+          items.map((h) => '<th class="num-col">' + escHtml(shortNm(h.name).slice(0, 22)) + '</th>').join("") +
+          '</tr></thead><tbody>';
+
+        items.forEach((rowH, i) => {
+          htmlStr += '<tr><td style="font-weight:600;white-space:nowrap">' + escHtml(shortNm(rowH.name)) + '</td>';
+          items.forEach((colH, j) => {
+            if (i === j) {
+              htmlStr += '<td class="num-col hm-self"><span class="has-tip" data-metric-tip="100% represents this holding compared with itself.">100.0%</span></td>';
+              return;
+            }
+            if (rowH.isGold || colH.isGold || rowH.isCash || colH.isCash) {
+              const tip = (rowH.isGold || colH.isGold)
+                ? "0% stock overlap because Gold ETFs/SGBs do not invest in company shares, providing clean crash protection."
+                : "0% stock overlap because Cash / Liquid holdings carry zero equity exposure.";
+              htmlStr += '<td class="num-col hm-low"><span class="has-tip" data-metric-tip="' + tip + '">0.0%</span></td>';
+              return;
+            }
+            const ma = mapByScheme.get(rowH.idx);
+            const mb = mapByScheme.get(colH.idx);
+            if (!ma || !mb || ma.size === 0 || mb.size === 0) {
+              const tip = "Constituent stock weights are unavailable for at least one of these holdings.";
+              htmlStr += '<td class="num-col" style="color:var(--text-muted)"><span class="has-tip" data-metric-tip="' + tip + '">N/A</span></td>';
+              return;
+            }
+            let sumMin = 0;
+            let sharedCount = 0;
+            ma.forEach((wa, k) => {
+              if (mb.has(k)) {
+                sumMin += Math.min(wa, mb.get(k));
+                sharedCount += 1;
+              }
+            });
+            const cls = sumMin >= 20 ? "hm-high" : sumMin >= 10 ? "hm-med" : "hm-low";
+            const tip = sumMin.toFixed(1) + "% of portfolio weights (" + sharedCount + " shared stocks) overlap identically between " + shortNm(rowH.name) + " and " + shortNm(colH.name) + ".";
+            htmlStr += '<td class="num-col ' + cls + '"><span class="has-tip" data-metric-tip="' + escHtml(tip) + '">' + sumMin.toFixed(1) + '%</span></td>';
+          });
+          htmlStr += '</tr>';
+        });
+        htmlStr += '</tbody>';
+        tbl.innerHTML = htmlStr;
+      }
+
+      function renderOverlapNetwork(enriched, pairOverlaps) {
+        const svg = document.getElementById("scorer-network-svg");
+        const covCount = enriched.filter((h) => !h.isGold && !h.isCash && h.holdings.length > 0).length;
+        document.getElementById("overlap-coverage-note").textContent = covCount + " equity funds with constituent data";
+
+        const displayNodes = enriched.slice(0, 12);
+        const cx = 270, cy = 170, rx = 190, ry = 120;
+        const coords = new Map();
+        displayNodes.forEach((h, i) => {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / displayNodes.length;
+          coords.set(h.idx, { x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang), h });
+        });
+
+        const edges = pairOverlaps.map((p) => {
+          const ca = coords.get(p.a.idx), cb = coords.get(p.b.idx);
+          if (!ca || !cb) return "";
+          const col = p.overlap >= 25 ? "#fb7185" : p.overlap >= 12 ? "#f59e0b" : "#22d3ee";
+          const w = Math.max(1.2, Math.min(6, 1 + p.overlap * 0.12));
+          return '<line x1="' + ca.x.toFixed(1) + '" y1="' + ca.y.toFixed(1) + '" x2="' + cb.x.toFixed(1) + '" y2="' + cb.y.toFixed(1) + '" stroke="' + col + '" stroke-width="' + w.toFixed(1) + '" stroke-opacity="0.72" />';
+        }).join("");
+
+        const nodes = [...coords.values()].map(({ x, y, h }) => {
+          const r = 12 + Math.min(14, h.weightPct * 0.45);
+          const stroke = h.isGold ? "#fcd34d" : h.holdings.length > 0 ? "#22d3ee" : "#64748b";
+          const fill = h.isGold ? "#f59e0b" : "#0f172a";
+          const shortLbl = h.name.replace(/ Direct[- ]Growth/i, "").slice(0, 18);
+          const ly = y < cy ? y - r - 6 : y + r + 13;
+          return (
+            "<g>" +
+              '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2" />' +
+              '<text x="' + x.toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="middle" fill="' + (h.isGold ? "#030712" : "#f8fafc") + '" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">' + h.weightPct.toFixed(0) + "%</text>" +
+              '<text x="' + x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="#cbd5e1" font-size="9.5">' + escHtml(shortLbl) + "</text>" +
+            "</g>"
+          );
+        }).join("");
+
+        svg.innerHTML = edges + nodes;
+      }
+
+      function renderTopStocks(enriched) {
+        const agg = new Map();
+        enriched.forEach((h) => {
+          if (h.isGold) {
+            const k = "GOLD BULLION / SGB";
+            const cur = agg.get(k) || { name: "Physical Gold / ETF / SGB", sector: "Precious Metals", weight: 0 };
+            cur.weight += h.weightPct;
+            agg.set(k, cur);
+          } else if (h.isCash) {
+            const k = "CASH / LIQUID RESERVES";
+            const cur = agg.get(k) || { name: "Cash / Liquid Reserves", sector: "Cash & Liquidity", weight: 0 };
+            cur.weight += h.weightPct;
+            agg.set(k, cur);
+          } else {
+            h.holdings.forEach((r) => {
+              const eff = (h.weightPct / 100) * r.weight;
+              const cur = agg.get(r.cleaned) || { name: r.stock, sector: r.sector, weight: 0 };
+              cur.weight += eff;
+              agg.set(r.cleaned, cur);
+            });
+          }
+        });
+        const top = [...agg.values()].sort((a, b) => b.weight - a.weight).slice(0, 15);
+        document.getElementById("scorer-stocks-tbody").innerHTML = top.length
+          ? top.map((t) => "<tr><td><strong>" + escHtml(t.name) + '</strong></td><td style="color:var(--text-muted)">' + escHtml(t.sector) + '</td><td class="num-col pos">' + t.weight.toFixed(2) + "%</td></tr>").join("")
+          : '<tr><td colspan="3" style="color:var(--text-muted)">No constituent stock data matched for entered rows yet.</td></tr>';
+      }
+
+      function renderDiagnostics(enriched, stats) {
+        const notes = [];
+        if (stats.goldPct === 0) {
+          notes.push(["pill-warn", "0% Precious Metals Hedge", "No Gold ETF, SGB, or Gold MF detected. Compared to Model C (15% Gold Shield), drawdowns during equity selloffs remain unbuffered."]);
+        } else if (stats.goldPct >= 10 && stats.goldPct <= 18) {
+          notes.push(["pill-ok", "Optimal Gold Buffer (" + stats.goldPct.toFixed(1) + "%)", "Your Gold ETF + SGB allocation sits squarely inside the 10–18% institutional crisis-defense corridor."]);
+        } else {
+          notes.push(["pill-gold", "Gold Allocation (" + stats.goldPct.toFixed(1) + "%)", "Your gold sleeve differs from the 10–18% target range balanced between inflation protection and equity compounding."]);
+        }
+
+        if (stats.dupCategories.length > 0) {
+          notes.push(["pill-warn", "Same-Category Overlap Risk", "Multiple schemes share identical categories: " + stats.dupCategories.map(([c, n]) => c + " (" + n + ")").join(", ") + ". Consolidating overlapping peers simplifies tracking."]);
+        }
+        if (stats.meanOverlap !== null && stats.meanOverlap > 15) {
+          notes.push(["pill-warn", "Elevated Stock Overlap (" + stats.meanOverlap.toFixed(1) + "% mean)", "Cross-fund overlap exceeds the <12% institutional threshold, indicating duplicated mega-cap exposure across funds."]);
+        } else if (stats.meanOverlap !== null) {
+          notes.push(["pill-ok", "Healthy Factor Separation (" + stats.meanOverlap.toFixed(1) + "% overlap)", "Active covered funds show low stock duplication cleanly in line with diversified factor construction."]);
+        }
+        if (stats.regularCount > 0) {
+          notes.push(["pill-warn", "Regular-Plan Commission Drag", stats.regularCount + " Regular scheme(s) detected; Direct Growth plans eliminate recurring distributor trails."]);
+        }
+        if (stats.tailClutter > 0) {
+          notes.push(["pill-gold", stats.tailClutter + " Sub-Scale Tail Holding(s) (<2%)", "Positions under 2% weight add clutter without meaningfully shifting overall portfolio alpha."]);
+        }
+        if (stats.coveredCount < enriched.filter((h) => !h.isGold && !h.isCash).length) {
+          notes.push(["", "Partial Constituent Coverage", "Some custom or unlisted holdings lack cached constituent baskets and are scored on asset class, weight focus, and category balance."]);
+        }
+
+        document.getElementById("diagnostics-list").innerHTML = notes.map(([cls, title, body]) => (
+          '<li class="diag-item"><span class="cat-pill ' + cls + '" style="margin-right:0.5rem">' + escHtml(title) + '</span>' + escHtml(body) + "</li>"
+        )).join("");
+      }
+
+      /* Form Validation & Submission (modern-web-guidance: forms) */
+      const form = document.getElementById("portfolio-form");
+      const schemeInput = document.getElementById("scheme-input");
+      const valueInput = document.getElementById("value-input");
+      const assetSelect = document.getElementById("asset-type-select");
+      const errorBox = document.getElementById("form-error");
+
+      function clearFieldError(el) {
+        el.removeAttribute("aria-invalid");
+        errorBox.textContent = "";
+      }
+
+      schemeInput.addEventListener("input", () => clearFieldError(schemeInput));
+      valueInput.addEventListener("input", () => clearFieldError(valueInput));
+
+      valueInput.addEventListener("blur", () => {
+        if (!valueInput.value.trim()) return;
+        const parsed = Number(valueInput.value.replace(/,/g, "").trim());
+        if (!Number.isFinite(parsed) || parsed <= 0) {
+          valueInput.setAttribute("aria-invalid", "true");
+          errorBox.textContent = "Enter a valid positive Rupee amount (e.g. 150000).";
+        }
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = schemeInput.value.trim();
+        const val = Number(valueInput.value.replace(/,/g, "").trim());
+        if (!name) {
+          schemeInput.setAttribute("aria-invalid", "true");
+          errorBox.textContent = "Please enter or choose a fund, Gold, or Cash holding name.";
+          schemeInput.focus();
+          return;
+        }
+        if (!Number.isFinite(val) || val <= 0) {
+          valueInput.setAttribute("aria-invalid", "true");
+          errorBox.textContent = "Please enter a positive Rupee value for this holding.";
+          valueInput.focus();
+          return;
+        }
+        portfolio.push({ asset_type: assetSelect.value, name, value: val });
+        schemeInput.value = "";
+        valueInput.value = "";
+        clearFieldError(schemeInput);
+        clearFieldError(valueInput);
+        scorePortfolio();
+      });
+
+      /* Preset Buttons */
+      document.getElementById("btn-load-sample").addEventListener("click", () => {
+        portfolio = [
+          { asset_type: "MF", name: "Parag Parikh Flexi Cap Fund Direct Growth", value: 450000 },
+          { asset_type: "MF", name: "UTI Nifty 50 Index Fund Direct Growth", value: 300000 },
+          { asset_type: "MF", name: "HDFC Mid Cap Fund Direct Growth", value: 250000 },
+          { asset_type: "MF", name: "Quant Small Cap Fund Direct Plan Growth", value: 220000 },
+          { asset_type: "MF", name: "Motilal Oswal Large and Midcap Fund Direct Growth", value: 120000 },
+          { asset_type: "GOLD", name: "ICICI Prudential Gold ETF (GOLDIETF)", value: 100000 },
+          { asset_type: "GOLD", name: "SGB June 2031 Tranche (SGBJUN31I)", value: 60000 }
+        ];
+        scorePortfolio();
+      });
+
+      document.getElementById("btn-load-model-c").addEventListener("click", () => {
+        if (db) {
+          const res = db.exec("SELECT scheme_name, category, weight_pct FROM model_funds WHERE model_key='model_c'");
+          if (res.length && res[0].values.length) {
+            portfolio = res[0].values.map((r) => ({
+              asset_type: "MF",
+              name: r[0],
+              value: Math.round(1000000 * (Number(r[2]) / 100))
+            }));
+            scorePortfolio();
+            return;
+          }
+        }
+        portfolio = [
+          { asset_type: "MF", name: "Parag Parikh Flexi Cap Fund Direct Growth", value: 175000 },
+          { asset_type: "MF", name: "Nippon India Large Cap Fund Direct Growth", value: 125000 },
+          { asset_type: "MF", name: "Invesco India Mid Cap Fund Direct Growth", value: 200000 },
+          { asset_type: "MF", name: "Bandhan Small Cap Fund Direct Growth", value: 150000 },
+          { asset_type: "MF", name: "Motilal Oswal Large and Midcap Fund Direct Growth", value: 100000 },
+          { asset_type: "MF", name: "Kotak Nifty Next 50 Index Fund Direct Growth", value: 100000 },
+          { asset_type: "MF", name: "UTI Gold ETF FoF Direct-Growth", value: 150000 }
+        ];
+        scorePortfolio();
+      });
+
+      document.getElementById("btn-clear-all").addEventListener("click", () => {
+        portfolio = [];
+        scorePortfolio();
+      });
+
+      /* 100% Local Browser Import for Groww .xlsx (via fflate) and .csv */
+      document.getElementById("import-file").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        errorBox.textContent = "";
+        try {
+          const imported = [];
+          if (file.name.toLowerCase().endsWith(".csv")) {
+            const text = await file.text();
+            text.split(/\r?\n/).forEach((line) => {
+              const cols = line.split(",").map((c) => c.replace(/^"|"$/g, "").trim());
+              if (cols.length >= 2) {
+                const name = cols[0];
+                const num = Number(cols[cols.length - 1].replace(/[₹,\s]/g, ""));
+                if (name && !/scheme|fund name|asset/i.test(name) && Number.isFinite(num) && num > 0) {
+                  imported.push({ asset_type: /gold|sgb/i.test(name) ? "GOLD" : /cash|liquid/i.test(name) ? "CASH" : "MF", name, value: num });
+                }
+              }
+            });
+          } else if (file.name.toLowerCase().endsWith(".xlsx") && window.fflateUnzipSync) {
+            const buf = new Uint8Array(await file.arrayBuffer());
+            const files = window.fflateUnzipSync(buf);
+            const dec = new TextDecoder("utf-8");
+            const dp = new DOMParser();
+            let sharedStrings = [];
+            if (files["xl/sharedStrings.xml"]) {
+              const ssDoc = dp.parseFromString(dec.decode(files["xl/sharedStrings.xml"]), "application/xml");
+              sharedStrings = [...ssDoc.getElementsByTagName("si")].map((si) => si.textContent || "");
+            }
+            const sheetKey = Object.keys(files).find((k) => /^xl\/worksheets\/sheet\d+\.xml$/.test(k));
+            if (sheetKey) {
+              const sDoc = dp.parseFromString(dec.decode(files[sheetKey]), "application/xml");
+              const rows = [...sDoc.getElementsByTagName("row")].map((row) =>
+                [...row.getElementsByTagName("c")].map((c) => {
+                  const v = c.getElementsByTagName("v")[0]?.textContent || "";
+                  return c.getAttribute("t") === "s" ? (sharedStrings[Number(v)] || "") : v;
+                })
+              );
+              let hdrIdx = rows.findIndex((r) => r.some((x) => /scheme name|fund name/i.test(x)));
+              if (hdrIdx >= 0) {
+                const hdr = rows[hdrIdx];
+                const nameCol = hdr.findIndex((x) => /scheme name|fund name/i.test(x));
+                const curCol = hdr.findIndex((x) => /current value|market value/i.test(x));
+                for (let i = hdrIdx + 1; i < rows.length; i++) {
+                  const r = rows[i];
+                  const name = (r[nameCol] || "").trim();
+                  const val = Number(String(r[curCol >= 0 ? curCol : r.length - 1] || "").replace(/[₹,\s]/g, ""));
+                  if (name && Number.isFinite(val) && val > 0) {
+                    imported.push({ asset_type: /gold|sgb/i.test(name) ? "GOLD" : /cash|liquid/i.test(name) ? "CASH" : "MF", name, value: val });
+                  }
+                }
+              }
+            }
+          }
+
+          if (imported.length === 0) {
+            errorBox.textContent = "Could not detect fund name & current value columns in that file. Make sure it has Scheme Name and Current Value columns.";
+          } else {
+            portfolio = imported;
+            scorePortfolio();
+          }
+        } catch (err) {
+          errorBox.textContent = "Local import failed: " + err.message;
+        } finally {
+          e.target.value = "";
+        }
+      });
+
+      function wireHoverTooltips() {
+        const hoverPop = document.getElementById("hover-metric-popover");
+        if (!hoverPop) return;
+        const supportsPopoverApi = typeof HTMLElement !== "undefined" && "showPopover" in HTMLElement.prototype;
+        const supportsHint = (() => {
+          try {
+            const probe = document.createElement("div");
+            probe.setAttribute("popover", "hint");
+            return probe.popover === "hint";
+          } catch (err) {
+            return false;
+          }
+        })();
+        document.addEventListener("beforetoggle", (e) => {
+          if (e.newState === "open" && !supportsHint && e.target && e.target.id === "hover-metric-popover" && e.target.getAttribute("popover") === "hint") {
+            e.target.setAttribute("popover", "auto");
+          }
+        }, true);
+        let activeAnchor = null;
+        let hideTimer = null;
+        function showTip(target) {
+          const tip = target.getAttribute("data-metric-tip");
+          if (!tip) return;
+          clearTimeout(hideTimer);
+          activeAnchor = target;
+          hoverPop.textContent = tip;
+          if (supportsPopoverApi) {
+            try { if (!hoverPop.matches(":popover-open")) hoverPop.showPopover(); } catch (err) { /* ignore */ }
+          } else {
+            hoverPop.style.display = "block";
+          }
+          const rect = target.getBoundingClientRect();
+          const pr = hoverPop.getBoundingClientRect();
+          let left = Math.max(10, Math.min(window.innerWidth - pr.width - 10, rect.left + (rect.width - pr.width) / 2));
+          let top = rect.top - pr.height - 10;
+          if (top < 10) top = Math.min(window.innerHeight - pr.height - 10, rect.bottom + 10);
+          hoverPop.style.left = left.toFixed(1) + "px";
+          hoverPop.style.top = top.toFixed(1) + "px";
+        }
+        function hideTip(immediate) {
+          clearTimeout(hideTimer);
+          const fn = () => {
+            activeAnchor = null;
+            if (supportsPopoverApi) {
+              try { if (hoverPop.matches(":popover-open")) hoverPop.hidePopover(); } catch (err) { /* ignore */ }
+            } else {
+              hoverPop.style.display = "none";
+            }
+          };
+          if (immediate) fn(); else hideTimer = setTimeout(fn, 90);
+        }
+        document.addEventListener("mouseover", (e) => {
+          const el = e.target.closest ? e.target.closest("[data-metric-tip]") : null;
+          if (el) showTip(el);
+        });
+        document.addEventListener("mouseout", (e) => {
+          if (!activeAnchor) return;
+          const from = e.target.closest ? e.target.closest("[data-metric-tip]") : null;
+          const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest("[data-metric-tip]") : null;
+          if (from === activeAnchor && to !== activeAnchor) hideTip(false);
+        });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(true); });
+      }
+
+      wireHoverTooltips();
+      bootSqlite().then(() => scorePortfolio());
+    })();
+  </script>
+</body>
+</html>
